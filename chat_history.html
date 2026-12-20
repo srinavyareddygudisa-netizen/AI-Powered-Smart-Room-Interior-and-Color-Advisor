@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Chat history{% endblock %}
+{% block content %}
+<section class="page-section"><div class="container narrow-container">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="page-title mb-0">Chat history</h1>
+    {% if conversations %}
+    <form method="post" action="{{ url_for('delete_all_chats') }}" data-confirm="Delete all chat history?">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="text-button danger-text" type="submit">Delete all</button>
+    </form>{% endif %}
+  </div>
+  {% if conversations %}
+    <div class="history-list">{% for conversation in conversations %}
+      <article class="history-card">
+        <div class="history-date">{{ conversation.updated_at[:16] }}</div>
+        <div class="history-main"><h3>{{ conversation.title }}</h3><a class="text-link" href="{{ url_for('assistant', conversation_id=conversation.id) }}">Open conversation →</a></div>
+        <form method="post" action="{{ url_for('delete_chat', conversation_id=conversation.id) }}" data-confirm="Delete this conversation?">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="text-button danger-text" type="submit">Delete</button>
+        </form>
+      </article>
+    {% endfor %}</div>
+  {% else %}<div class="empty-state"><h3>No conversations yet.</h3><a class="btn btn-sage rounded-pill px-4" href="{{ url_for('assistant') }}">Ask the assistant</a></div>{% endif %}
+</div></section>
+{% endblock %}

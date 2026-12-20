@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Furniture ideas{% endblock %}
+{% block content %}
+<section class="page-section"><div class="container">
+  <a class="back-link" href="{{ url_for('recommendations', room_id=room.id) }}">← Design recommendations</a>
+  <div class="mt-3 mb-4"><span class="eyebrow">STEP 05 · THE FINISHING TOUCHES</span><h1 class="page-title">Pieces with a purpose.</h1><p class="muted">Ideas for your {{ room.room_type|lower }}. Prices are illustrative estimates, not quotes.</p></div>
+  {% if items %}<div class="row g-3">{% for item in items %}<div class="col-md-6 col-lg-4"><article class="furniture-card"><span class="furniture-number">{{ '%02d'|format(loop.index) }}</span><h2>{{ item.get('name', 'Suggested piece') }}</h2><p>{{ item.get('description', 'Choose a well-sized option that fits the room and your budget.') }}</p><div class="furniture-cost">Approx. {{ '{:,.0f}'.format(item.get('estimated_cost', 0)|float) }}</div></article></div>{% endfor %}</div>
+  <div class="notice-demo mt-4">Measure your available floor area, doorways, and circulation before buying. Suggested items are guidance, not product endorsements.</div>
+  {% else %}<div class="empty-state"><h3>Let's find the right pieces.</h3><p>Choose your room style first and we will put together practical furniture ideas.</p><a class="btn btn-sage rounded-pill px-4" href="{{ url_for('recommendations', room_id=room.id) }}">Choose a style</a></div>{% endif %}
+</div></section>
+{% endblock %}

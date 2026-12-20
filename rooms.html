@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}My rooms{% endblock %}
+{% block content %}
+<section class="page-section"><div class="container">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-5"><div><span class="eyebrow">YOUR SPACES</span><h1 class="page-title">My rooms</h1><p class="muted mb-0">Every project, all in one place.</p></div><a class="btn btn-sage rounded-pill px-4" href="{{ url_for('upload') }}">+ Add a room</a></div>
+  {% if rooms %}<div class="row g-4">{% for room in rooms %}<div class="col-md-6 col-lg-4"><article class="room-card"><a href="{{ url_for('analysis', room_id=room.id) }}"><img src="{{ url_for('uploaded_file', filename=room.image_path) }}" alt="{{ room.room_name }} room"></a><div class="room-card-body"><span class="eyebrow">{{ room.room_type }} · {{ room.status|title }}</span><h2>{{ room.room_name }}</h2><div class="room-actions"><a class="text-link" href="{{ url_for('analysis', room_id=room.id) }}">Open room →</a><form method="post" action="{{ url_for('delete_room', room_id=room.id) }}" data-confirm="Delete this room and its saved design history?"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="text-button danger-text" type="submit">Delete</button></form></div></div></article></div>{% endfor %}</div>
+  {% else %}<div class="empty-state"><span class="empty-icon">⌂</span><h3>Nothing here just yet.</h3><p>Add your first room to get started.</p><a class="btn btn-sage rounded-pill px-4" href="{{ url_for('upload') }}">Add a room</a></div>{% endif %}
+</div></section>
+{% endblock %}

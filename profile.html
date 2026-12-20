@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<section class="page-section"><div class="container narrow-container">
+  <h1 class="page-title">User profile</h1>
+  <form method="post" class="panel-card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="form-label" for="profile_name">Name</label>
+    <input id="profile_name" name="name" class="form-control" value="{{ user.name }}" maxlength="80" required>
+    <label class="form-label mt-4" for="profile_email">Email</label>
+    <input id="profile_email" class="form-control" value="{{ user.email }}" disabled>
+    <button class="btn btn-sage rounded-pill px-4 mt-4" type="submit">Update profile</button>
+  </form>
+</div></section>
+{% endblock %}

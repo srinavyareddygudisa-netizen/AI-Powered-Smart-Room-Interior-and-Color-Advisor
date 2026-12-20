@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}AI interior assistant{% endblock %}
+{% block content %}
+<section class="page-section"><div class="container narrow-container">
+  <a class="back-link" href="{{ url_for('dashboard') }}">← Dashboard</a>
+  <div class="d-flex justify-content-between align-items-end gap-3 mb-4 mt-3">
+    <div><span class="eyebrow">DESIGN ASSISTANT</span><h1 class="page-title">Ask about your room.</h1></div>
+    <a class="text-link" href="{{ url_for('chat_history') }}">Chat history →</a>
+  </div>
+  <div class="panel-card chat-panel">
+    <div id="chat-messages" class="chat-messages">
+      {% if not messages %}<div class="assistant-message">How can I make your room feel better?</div>{% endif %}
+      {% for message in messages %}
+        <div class="{{ 'user-message' if message.sender == 'user' else 'assistant-message' }}">{{ message.message }}</div>
+      {% endfor %}
+    </div>
+    <form method="post" class="chat-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input id="chat-input" class="form-control" name="message" placeholder="Ask a design question..." maxlength="1000" required>
+      <button id="voice-button" class="btn btn-outline-dark rounded-circle" type="button" aria-label="Use voice input">🎙</button>
+      <button class="btn btn-sage rounded-pill px-4" type="submit">Send</button>
+    </form>
+  </div>
+</div></section>
+{% endblock %}

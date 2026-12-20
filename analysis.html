@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Room analysis{% endblock %}
+{% block content %}
+<section class="page-section"><div class="container">
+  <a class="back-link" href="{{ url_for('rooms') }}">← My rooms</a>
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mt-3 mb-4"><div><span class="eyebrow">STEP 02 · ROOM NOTES</span><h1 class="page-title">{{ room.room_name }}</h1><p class="muted">{{ room.room_type }} · a thoughtful starting point for your design</p></div><a class="btn btn-sage rounded-pill px-4" href="{{ url_for('recommendations', room_id=room.id) }}">Choose a style →</a></div>
+  {% if source != 'gemini' %}<div class="notice-demo">Demo guidance: connect a Gemini API key to receive observations based on your room photo. These notes are not photo analysis.</div>{% endif %}
+  <div class="row g-4 align-items-start"><div class="col-lg-5"><img class="analysis-photo" src="{{ url_for('uploaded_file', filename=room.image_path) }}" alt="Uploaded photo of {{ room.room_name }}"></div><div class="col-lg-7"><div class="analysis-grid">
+    <article class="insight-card"><span class="insight-icon">◒</span><h2>Room type</h2><p>{{ analysis.get('room_type', room.room_type) }}</p></article>
+    <article class="insight-card"><span class="insight-icon">◉</span><h2>Wall colors</h2><p>{{ analysis.get('wall_colors', ['Not identified'])[0:]|join(', ') }}</p></article>
+    <article class="insight-card"><span class="insight-icon">☼</span><h2>Lighting</h2><p>{{ analysis.get('lighting', 'No lighting notes available yet.') }}</p></article>
+    <article class="insight-card"><span class="insight-icon">⌂</span><h2>Room feel & space</h2><p>{{ analysis.get('room_appearance', 'No room notes available.') }} {{ analysis.get('space_notes', '') }}</p></article>
+    <article class="insight-card insight-wide"><span class="insight-icon">✳</span><h2>Existing features</h2><p>{{ analysis.get('existing_features', [])|join(' · ') or 'No features listed.' }}</p></article>
+  </div></div></div>
+  <div class="workflow-links mt-5"><a href="{{ url_for('recommendations', room_id=room.id) }}">Style ideas</a><a href="{{ url_for('palette', room_id=room.id) }}">Color palette</a><a href="{{ url_for('furniture', room_id=room.id) }}">Furniture</a><a href="{{ url_for('budget', room_id=room.id) }}">Budget</a><a href="{{ url_for('preview', room_id=room.id) }}">Concept preview</a></div>
+</div></section>
+{% endblock %}

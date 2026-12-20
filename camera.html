@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Capture a room{% endblock %}
+{% block content %}
+<section class="page-section"><div class="container narrow-container">
+  <a class="back-link" href="{{ url_for('dashboard') }}">← Dashboard</a>
+  <div class="mb-4 mt-3"><span class="eyebrow">CAMERA · YOUR SPACE</span><h1 class="page-title">Capture your room.</h1></div>
+  <form id="camera-form" method="post" enctype="multipart/form-data" class="panel-card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="form-label" for="camera_room_name">Project name</label>
+    <input class="form-control" id="camera_room_name" name="room_name" maxlength="100" required>
+    <label class="form-label mt-4" for="camera_room_type">Room type</label>
+    <select class="form-select" id="camera_room_type" name="room_type" required>
+      <option value="">Choose a room type</option>
+      {% for type in room_types %}<option value="{{ type }}">{{ type }}</option>{% endfor %}
+    </select>
+    <div class="camera-zone mt-4">
+      <video id="camera-preview" class="image-preview d-block" autoplay playsinline></video>
+      <canvas id="camera-canvas" class="d-none"></canvas>
+      <img id="captured-preview" class="image-preview d-none" alt="Captured room preview">
+      <input id="camera-image" name="room_image" type="file" accept="image/jpeg,image/png" class="d-none">
+      <p id="camera-status" class="muted mt-3 mb-0">Camera preview will appear here.</p>
+    </div>
+    <button id="start-camera" class="btn btn-outline-dark rounded-pill px-4 mt-3" type="button">Start camera</button>
+    <button id="capture-photo" class="btn btn-sage rounded-pill px-4 mt-3 d-none" type="button">Capture photo</button>
+    <button id="camera-submit" class="btn btn-sage rounded-pill px-4 mt-3 d-none" type="submit">Analyze captured room</button>
+  </form>
+</div></section>
+{% endblock %}

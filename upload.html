@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Start a room project{% endblock %}
+{% block content %}
+<section class="page-section"><div class="container narrow-container">
+  <a class="back-link" href="{{ url_for('dashboard') }}">← Dashboard</a>
+  <div class="mb-4 mt-3"><span class="eyebrow">STEP 01 · YOUR SPACE</span><h1 class="page-title">Let's meet your room.</h1><p class="muted">A clear, well-lit photo helps you get started. Your image stays private to your account.</p></div>
+  <form method="post" enctype="multipart/form-data" class="panel-card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="form-label" for="room_name">Give your project a name</label><input class="form-control" id="room_name" name="room_name" placeholder="e.g. Our sunny living room" maxlength="100" required>
+    <label class="form-label mt-4" for="room_type">What kind of room is it?</label><select class="form-select" id="room_type" name="room_type" required><option value="">Choose a room type</option>{% for type in room_types %}<option value="{{ type }}">{{ type }}</option>{% endfor %}</select>
+    <label class="form-label mt-4" for="room_image">Upload a room photo</label>
+    <div class="upload-zone"><input class="form-control" id="room_image" name="room_image" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required><p class="form-text mt-2 mb-0">JPG or PNG · up to 8 MB · minimum 100 × 100 px</p><img id="image-preview" class="image-preview d-none" alt="Preview of selected room photo"></div>
+    <button class="btn btn-sage btn-lg rounded-pill px-4 mt-4" type="submit">Analyze this room <span aria-hidden="true">→</span></button>
+  </form>
+</div></section>
+{% endblock %}

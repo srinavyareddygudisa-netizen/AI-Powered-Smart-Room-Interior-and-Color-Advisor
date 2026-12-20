@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Design concept{% endblock %}
+{% block content %}
+<section class="page-section"><div class="container">
+  <a class="back-link" href="{{ url_for('recommendations', room_id=room.id) }}">← Design recommendations</a>
+  <div class="mt-3 mb-4"><span class="eyebrow">STEP 07 · YOUR CONCEPT</span><h1 class="page-title">A considered direction for {{ room.room_name }}.</h1><p class="muted">An inspiration board to help you picture the plan—not a generated photograph of a finished room.</p></div>
+  <div class="row g-4"><div class="col-lg-6"><div class="comparison-card"><span class="eyebrow">BEFORE · YOUR UPLOADED PHOTO</span><img class="comparison-image" src="{{ url_for('uploaded_file', filename=room.image_path) }}" alt="Original photo of {{ room.room_name }}"><p class="muted mb-0 mt-3">Your original room photograph.</p></div></div>
+  <div class="col-lg-6"><div class="concept-board"><div class="concept-header"><span class="eyebrow">DESIGN CONCEPT · {{ design.get('style', room.selected_style or 'Not selected') }}</span><span class="concept-sun">☼</span></div><div class="concept-room"><div class="concept-art-frame"></div><div class="concept-plant"><i></i><i></i><i></i></div><div class="concept-sofa"></div><div class="concept-table"></div><span class="concept-floor"></span></div><p class="concept-caption">{{ design.get('overview', 'Choose a style to create a design concept board.') }}</p></div></div></div>
+  {% if palette %}<div class="panel-card mt-4"><h2 class="h-section">The color story</h2><div class="mini-swatches">{% for color in palette %}<div><span style="background:{{ color.hex }}"></span><strong>{{ color.name }}</strong><code>{{ color.hex }}</code></div>{% endfor %}</div></div>{% endif %}
+  {% if design.get('furniture') %}<div class="panel-card mt-4"><h2 class="h-section">Suggested arrangement starting points</h2><p class="muted">Place the larger pieces first, protect clear walking paths, then layer light and decor.</p><div class="arrangement-list">{% for item in design.furniture[:4] %}<span>{{ loop.index }} · {{ item.get('name', 'Furniture item') }}</span>{% endfor %}</div></div>{% endif %}
+  <div class="notice-demo mt-4">This is a stylized concept board, not a photorealistic “after” rendering. No redesigned room image has been generated.</div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Design recommendations{% endblock %}
+{% block content %}
+<section class="page-section"><div class="container">
+  <a class="back-link" href="{{ url_for('analysis', room_id=room.id) }}">← Room analysis</a>
+  <div class="mt-3 mb-4"><span class="eyebrow">STEP 03 · FIND YOUR STYLE</span><h1 class="page-title">Room ideas made for you.</h1><p class="muted">Gemini uses your room photo, room observations, chosen style, and budget to create a practical, tailored plan.</p></div>
+  <form method="post" class="panel-card style-form" data-loading-form>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="row g-3 align-items-end"><div class="col-md-6"><label class="form-label" for="style">Interior style</label><select class="form-select" id="style" name="style" required>{% for style in styles %}<option value="{{ style }}" {% if room.selected_style == style %}selected{% endif %}>{{ style }}</option>{% endfor %}</select></div><div class="col-md-4"><label class="form-label" for="budget">Available budget (INR)</label><input class="form-control" type="number" id="budget" name="budget" min="0" max="100000000" step="0.01" value="{{ room.budget or 50000 }}" required></div><div class="col-md-2"><button class="btn btn-sage rounded-pill w-100" type="submit" data-loading-text="Creating ideas...">Generate ideas</button></div></div>
+  </form>
+  {% if design %}
+  <div class="design-result mt-5">{% if design.get('source') != 'Gemini' %}<div class="notice-demo">AI ideas are currently unavailable, so built-in style guidance is shown. Check the message above or configure GEMINI_API_KEY for Gemini-generated ideas.</div>{% else %}<div class="ai-result-label"><span class="ai-status-dot"></span> Gemini room ideas · tailored to your photo and budget</div>{% endif %}<div class="row g-4"><div class="col-lg-7"><span class="eyebrow">YOUR DESIGN DIRECTION</span><h2 class="h-section mt-2">{{ design.get('style', room.selected_style) }} {{ room.room_type|lower }}</h2><p class="lead-copy">{{ design.get('overview', '') }}</p><ul class="recommendation-list">{% for note in design.get('recommendations', []) %}<li>{{ note }}</li>{% endfor %}</ul></div><div class="col-lg-5"><div class="panel-card"><h3 class="h5">Keep the plan practical</h3><p class="muted mb-0">Gemini avoids guessing room measurements. Measure key spaces and check paint or fabric colors in your own lighting before purchasing.</p><a class="btn btn-outline-dark rounded-pill mt-4" href="{{ url_for('preview', room_id=room.id) }}">Explore your concept →</a></div></div></div>
+  {% if design.get('layout_ideas') or design.get('priority_actions') or design.get('budget_tips') %}<div class="row g-3 mt-3">
+    {% if design.get('layout_ideas') %}<div class="col-lg-4"><article class="idea-card"><span class="eyebrow">LAYOUT IDEAS</span><ul>{% for idea in design.get('layout_ideas', []) %}<li>{{ idea }}</li>{% endfor %}</ul></article></div>{% endif %}
+    {% if design.get('priority_actions') %}<div class="col-lg-4"><article class="idea-card"><span class="eyebrow">YOUR FIRST MOVES</span><ul>{% for idea in design.get('priority_actions', []) %}<li>{{ idea }}</li>{% endfor %}</ul></article></div>{% endif %}
+    {% if design.get('budget_tips') %}<div class="col-lg-4"><article class="idea-card"><span class="eyebrow">BUDGET-SMART TIPS</span><ul>{% for idea in design.get('budget_tips', []) %}<li>{{ idea }}</li>{% endfor %}</ul></article></div>{% endif %}
+  </div>{% endif %}
+  <div class="workflow-links mt-4"><a href="{{ url_for('palette', room_id=room.id) }}">Explore colors →</a><a href="{{ url_for('furniture', room_id=room.id) }}">Furniture ideas →</a><a href="{{ url_for('budget', room_id=room.id) }}">Budget breakdown →</a></div></div>
+  {% else %}<div class="empty-state compact"><h3>Your design direction is waiting.</h3><p>Pick a style and budget above to create a tailored starting point.</p></div>{% endif %}
+</div></section>
+{% endblock %}

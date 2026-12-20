@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}A room that feels like you{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR SPACE, REIMAGINED</span>
+        <h1 class="hero-title">A little more <em>you</em> in every room.</h1>
+        <p class="hero-copy">Start with a photo. Find your colors, style, and next favorite pieces—with thoughtful ideas made for your space and budget.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a class="btn btn-sage btn-lg rounded-pill px-4" href="{{ url_for('upload') if session.get('user_id') else url_for('register') }}">Design my room <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline-dark btn-lg rounded-pill px-4" href="{{ url_for('about') }}">How it works</a>
+        </div>
+        <div class="hero-proof mt-4"><span>✦</span> Ideas that fit real rooms, real budgets, real life.</div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-art">
+          <div class="sun-disc"></div>
+          <div class="art-window"><div class="window-pane"></div><div class="window-pane"></div></div>
+          <div class="art-wall"></div><div class="art-frame"><div class="frame-art"></div></div>
+          <div class="art-plant"><i></i><i></i><i></i><b></b></div>
+          <div class="art-sofa"><span></span><i></i><i></i></div>
+          <div class="art-table"></div><div class="art-vase"></div><div class="art-rug"></div>
+          <div class="art-caption"><span class="caption-dot"></span> A calmer kind of living room</div>
+          <div class="palette-float"><span style="background:#e8e2d5"></span><span style="background:#a9b5a2"></span><span style="background:#c78d70"></span><span style="background:#6c6255"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section-pad">
+  <div class="container">
+    <div class="section-heading text-center">
+      <span class="eyebrow">YOUR DESIGN JOURNEY</span>
+      <h2>Good design starts with <em>understanding.</em></h2>
+      <p>Simple, practical steps from your first photo to a room plan you can make your own.</p>
+    </div>
+    <div class="row g-4 mt-2">
+      {% for number, title, copy in [('01', 'Show us your room', 'Add a photo and tell us what kind of space you are working with.'), ('02', 'Explore your direction', 'Review room observations, choose a style, and find a color story.'), ('03', 'Make a plan', 'See furniture ideas and flexible cost estimates before you shop.')] %}
+      <div class="col-md-4"><article class="step-card"><span class="step-number">{{ number }}</span><h3>{{ title }}</h3><p>{{ copy }}</p></article></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="cta-band"><div class="container d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4"><div><span class="eyebrow">A FRESH PERSPECTIVE</span><h2>Ready to see what your room could become?</h2></div><a class="btn btn-light rounded-pill px-4 py-3" href="{{ url_for('upload') if session.get('user_id') else url_for('register') }}">Start your first project <span aria-hidden="true">→</span></a></div></section>
+{% endblock %}

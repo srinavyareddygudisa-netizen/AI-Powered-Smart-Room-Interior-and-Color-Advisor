@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Language settings{% endblock %}
+{% block content %}
+<section class="page-section"><div class="container narrow-container">
+  <h1 class="page-title">Language settings</h1>
+  <form method="post" class="panel-card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="form-label" for="language">Preferred language</label>
+    <select id="language" name="language" class="form-select">
+      {% for language in ["English", "Telugu", "Hindi"] %}
+      <option value="{{ language }}" {{ 'selected' if user.preferred_language == language else '' }}>{{ language }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-sage rounded-pill px-4 mt-4" type="submit">Save preference</button>
+  </form>
+</div></section>
+{% endblock %}
